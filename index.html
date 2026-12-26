@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nordic Macaron — Makarūnu un desertu meistarklases Rīgā</title>
+  <meta name="description" content="Nordic Macaron konditorejas meistarklases Rīgas centrā — Avotu ielas studijā un Berga Bazāra Franke virtuvē. Franču makarūnu, bento kūku un virtuļu gatavošana, kalendārs un tiešsaistes pieteikšanās." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-text">
+        <span class="dot-live" aria-hidden="true"></span>
+        <span id="cms-bind-topbar">Pieņemam <strong>Lieliska Dāvana</strong>, <strong>Dāvanu Serviss</strong> un <strong>Nordic Macaron</strong> dāvanu kartes!</span>
+      </p>
+      <div class="topbar-links">
+        <a href="https://www.instagram.com/nordicmacaron/" data-cms-ig target="_blank" rel="noopener noreferrer" aria-label="Nordic Macaron Instagram">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          @nordicmacaron
+        </a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://www.facebook.com/search/top?q=Nordic%20Macaron" data-cms-fb target="_blank" rel="noopener noreferrer" aria-label="Nordic Macaron Facebook">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          Facebook
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Nordic Macaron sākumlapa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.4" opacity="0.35"/>
+            <path d="M10 17.5C10 13.9 14.5 11.5 20 11.5C25.5 11.5 30 13.9 30 17.5H10Z" fill="#C9808B"/>
+            <rect x="9.5" y="18.5" width="21" height="3" rx="1.5" fill="#F4EDE4" stroke="#8C4A54" stroke-width="1"/>
+            <path d="M10 22.5H30C30 26.1 25.5 28.5 20 28.5C14.5 28.5 10 26.1 10 22.5Z" fill="#C9808B"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NORDIC MACARON</span>
+          <span class="brand-sub">Rīga · Konditorejas studija</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Galvenā navigācija">
+        <a href="#meistarklases">Meistarklases</a>
+        <a href="#kalendars">Kalendārs</a>
+        <a href="#privatie-pasakumi">Privātās ballītes</a>
+        <a href="#par-mums">Par studiju</a>
+        <a href="#buj">BUJ</a>
+        <a href="#kontakti">Kontakti</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-bookings" id="open-my-bookings" hidden aria-label="Manas rezervācijas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Mani pieraksti</span>
+          <span class="booking-count" id="my-bookings-count">0</span>
+        </button>
+        <a href="#kalendars" class="btn btn-primary btn-sm">Pieteikties</a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Atvērt izvēlni">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-pill" id="cms-bind-eyebrow">Rīgas centrs · Avotu iela 8 &amp; Berga Bazārs</span>
+          </div>
+          <h1 id="cms-bind-hero-title">Franču makarūnu un desertu māksla <em>ziemeļnieciskā</em> noskaņā</h1>
+          <p class="hero-lead" id="cms-bind-hero-lead">
+            Praktiskas, sirsnīgas un estētiskas konditorejas meistarklases Rīgā. Iemācies izcept ideālus makarūnus, radīt savu korejiešu Bento kūku vai glazētus virtuļus pie glāzes Prosecco un dodies mājās ar pilnu dāvanu kastīti paša gatavotu gardumu.
+          </p>
+          <div class="hero-cta">
+            <a href="#kalendars" class="btn btn-primary btn-lg">
+              Skatīt kalendāru un pieteikties
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#privatie-pasakumi" class="btn btn-outline btn-lg">Vecmeitu &amp; privātās ballītes</a>
+          </div>
+
+          <dl class="hero-highlights">
+            <div class="highlight-item">
+              <dt>50 € / pers.</dt>
+              <dd>Visas izejvielas, receptes un dzērieni iekļauti</dd>
+            </div>
+            <div class="highlight-item">
+              <dt>~20 makarūni</dt>
+              <dd>Skaistā dāvanu kastītē līdzi uz mājām</dd>
+            </div>
+            <div class="highlight-item">
+              <dt>Prosecco &amp; Kafija</dt>
+              <dd>Degustācija un svētku atmosfēra</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img id="cms-bind-hero-img" src="assets/images/hero-macarons.svg" alt="Nordic Macaron pašgatavoti franču makarūni un Prosecco glāze" width="800" height="580" fetchpriority="high" />
+            <div class="floating-badge floating-badge-top">
+              <span class="badge-icon" aria-hidden="true">✦</span>
+              <div>
+                <strong>Nav nepieciešama pieredze</strong>
+                <span>Šefkonditors vada katru soli</span>
+              </div>
+            </div>
+            <div class="floating-badge floating-badge-bottom">
+              <div>
+                <span class="next-label">Nākamā brīvā meistarklase</span>
+                <strong id="hero-next-class">Ielādē grafiku...</strong>
+              </div>
+              <a href="#kalendars" class="mini-link">Rezervēt →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Masterclass Offerings Section -->
+    <section class="section section-alt" id="meistarklases">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Mūsu meistarklases</span>
+          <h2>Izvēlies savu saldo piedzīvojumu</h2>
+          <p>Katra nodarbība ir pārdomāts 2,5 līdz 3,5 stundu rituāls mazās grupās, kur apgūstam konditorejas noslēpumus, baudām sarunas un radām desertus, ar kuriem lepoties.</p>
+        </div>
+
+        <div class="classes-grid">
+          <!-- Card 1: Macarons -->
+          <article class="class-card" data-class-card="macarons">
+            <div class="class-media">
+              <img data-card-img src="assets/images/masterclass-studio.svg" alt="Franču makarūnu meistarklase Rīgā" loading="lazy" width="640" height="480" />
+              <span class="class-pill pill-popular" data-card-pill>Populārākā izvēle</span>
+            </div>
+            <div class="class-body">
+              <div class="class-meta">
+                <span>⏱ <span data-card-duration>3 – 3.5 stundas</span></span>
+                <span>📍 Berga Bazārs / Avotu 8</span>
+              </div>
+              <h3 data-card-title>Franču makarūnu meistarklase</h3>
+              <p data-card-desc>Apgūsti slavenā franču deserta kaprīzes no A līdz Z — mandeļu miltu un bezē pareizu sajaukšanu (<em>macaronage</em>), perfektas "kājiņas" izcepšanu un izsmalcinātu ganāša un ogu pildījumu pagatavošanu.</p>
+              <ul class="class-perks">
+                <li>Apmēram 20 pašgatavoti makarūni dāvanu kastītē</li>
+                <li>Glāze Prosecco, aromātiska kafija, tēja un degustācija</li>
+                <li>Detalizēta recepte atkārtošanai mājās</li>
+              </ul>
+              <div class="class-footer">
+                <div class="price-block">
+                  <span class="price" data-card-price>50 €</span>
+                  <span class="price-unit">/ personai</span>
+                </div>
+                <button type="button" class="btn btn-secondary filter-jump-btn" data-filter-jump="macarons">Izvēlēties datumu</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Bento Cakes -->
+          <article class="class-card" data-class-card="bento">
+            <div class="class-media">
+              <img data-card-img src="assets/images/bento-cake.svg" alt="Bento kūku gatavošanas un dekorēšanas meistarklase" loading="lazy" width="640" height="480" />
+              <span class="class-pill pill-trend" data-card-pill>Instagram hits</span>
+            </div>
+            <div class="class-body">
+              <div class="class-meta">
+                <span>⏱ <span data-card-duration>2.5 – 3 stundas</span></span>
+                <span>📍 Avotu iela 8 / Berga Bazārs</span>
+              </div>
+              <h3 data-card-title>Bento kūku meistarklase</h3>
+              <p data-card-desc>Korejiešu stila estētiskās mini kūkas! Slāņosim gaisīgu biskvītu, gatavosim ogu konfī un zīdainu krēmsiera pārklājumu, izlīdzināsim kūku un veidosim personalizētu uzrakstu vai zīmējumu.</p>
+              <ul class="class-perks">
+                <li>Paša radīta Bento kūka eko kastītē ar karotīti un svecīti</li>
+                <li>Krāsu sajaukšanas un konditorejas uzgaļu tehnikas</li>
+                <li>Dzirkstošs Prosecco, tēja, kafija un silta atmosfēra</li>
+              </ul>
+              <div class="class-footer">
+                <div class="price-block">
+                  <span class="price" data-card-price>50 €</span>
+                  <span class="price-unit">/ personai</span>
+                </div>
+                <button type="button" class="btn btn-secondary filter-jump-btn" data-filter-jump="bento">Izvēlēties datumu</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Donuts & Family -->
+          <article class="class-card" data-class-card="donuts">
+            <div class="class-media">
+              <img data-card-img src="assets/images/gift-box-donuts.svg" alt="Gourmet virtuļu un desertu meistarklase" loading="lazy" width="640" height="480" />
+              <span class="class-pill pill-family" data-card-pill>Pieaugušajiem &amp; Bērniem</span>
+            </div>
+            <div class="class-body">
+              <div class="class-meta">
+                <span>⏱ <span data-card-duration>2.5 stundas</span></span>
+                <span>📍 Studija Avotu ielā 8</span>
+              </div>
+              <h3 data-card-title>Gourmet virtuļu &amp; desertu meistarklase</h3>
+              <p data-card-desc>Radoša un krāsaina meistarklase, kurā gatavojam mīkstus, gaisīgus virtuļus (donatus) ar vaniļas un ogu krēma pildījumiem, beļģu šokolādes glazūrām, pistācijām un liofilizētām ogām.</p>
+              <ul class="class-perks">
+                <li>Kastīte ar rikīgi gardiem pašgatavotiem virtuļiem līdzi</li>
+                <li>Lieliska izvēle ģimenēm, draugiem un pusaudžiem</li>
+                <li>Dzērieni, degustācija un priecīgas emocijas</li>
+              </ul>
+              <div class="class-footer">
+                <div class="price-block">
+                  <span class="price" data-card-price>50 €</span>
+                  <span class="price-unit">/ personai</span>
+                </div>
+                <button type="button" class="btn btn-secondary filter-jump-btn" data-filter-jump="donuts">Izvēlēties datumu</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Calendar & Booking Section -->
+    <section class="section" id="kalendars">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Tiešsaistes pieraksts</span>
+          <h2>Meistarklašu kalendārs un pieteikšanās</h2>
+          <p>Izvēlies sev ērtāko datumu kalendārā vai tuvāko nodarbību sarakstā. Rezervācijai vari izmantot arī <em>Lieliska Dāvana</em> un <em>Dāvanu Serviss</em> dāvanu kartes.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="calendar-toolbar">
+          <div class="filter-group" role="tablist" aria-label="Filtrēt pēc meistarklases veida">
+            <button type="button" class="filter-chip is-active" data-type-filter="all">Visas meistarklases</button>
+            <button type="button" class="filter-chip" data-type-filter="macarons">
+              <span class="legend-dot dot-macarons"></span>Franču makarūni
+            </button>
+            <button type="button" class="filter-chip" data-type-filter="bento">
+              <span class="legend-dot dot-bento"></span>Bento kūkas
+            </button>
+            <button type="button" class="filter-chip" data-type-filter="donuts">
+              <span class="legend-dot dot-donuts"></span>Virtuļi &amp; Ģimenēm
+            </button>
+          </div>
+
+          <div class="location-filter">
+            <label for="location-select" class="sr-only">Norises vieta</label>
+            <select id="location-select" class="select-control">
+              <option value="all">📍 Visas norises vietas</option>
+              <option value="berga">Berga Bazārs (Franke virtuve)</option>
+              <option value="avotu">Studija Avotu ielā 8</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Two-Column Calendar + Schedule List -->
+        <div class="scheduler-layout">
+          <!-- Left: Interactive Month Calendar -->
+          <div class="calendar-card" aria-label="Mēneša kalendārs">
+            <div class="calendar-header">
+              <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Iepriekšējais mēnesis">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <h3 class="cal-month-title" id="cal-month-title">Mēnesis</h3>
+              <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Nākamais mēnesis">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Pr</span><span>Ot</span><span>Tr</span><span>Ce</span><span>Pk</span><span>Se</span><span>Sv</span>
+            </div>
+
+            <div class="cal-grid" id="cal-grid" role="grid" aria-label="Meistarklašu datumi">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="cal-footer">
+              <div class="cal-legend">
+                <span><i class="legend-dot dot-macarons"></i> Makarūni</span>
+                <span><i class="legend-dot dot-bento"></i> Bento kūkas</span>
+                <span><i class="legend-dot dot-donuts"></i> Virtuļi</span>
+              </div>
+              <button type="button" class="btn-link" id="cal-reset-date" hidden>Rādīt visu mēnesi</button>
+            </div>
+          </div>
+
+          <!-- Right: Sessions List -->
+          <div class="sessions-panel">
+            <div class="sessions-panel-header">
+              <div>
+                <h3 id="sessions-heading">Pieejamās nodarbības</h3>
+                <p id="sessions-subheading" class="sessions-sub">Izvēlies nodarbību un spied "Pieteikties"</p>
+              </div>
+              <span class="sessions-count-badge" id="sessions-count-badge">0 nodarbības</span>
+            </div>
+
+            <div class="sessions-list" id="sessions-list" aria-live="polite">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Private Events & Bachelorette Parties -->
+    <section class="section section-rose" id="privatie-pasakumi">
+      <div class="container private-grid">
+        <div class="private-info">
+          <span class="section-tag">Slēgtām grupām (6 – 16 pers.)</span>
+          <h2>Vecmeitu ballītes, dzimšanas dienas un komandas pasākumi</h2>
+          <p class="private-lead">
+            Mūsu studija Avotu ielā 8 un elegantā <em>Franke</em> dizaina virtuve Berga Bazārā regulāri pārtop par skaistāko svētku pieturvietu Rīgā. Apvienojiet kopā būšanu, šampanieša glāzes un radošu desertu gatavošanu!
+          </p>
+
+          <div class="occasion-cards">
+            <div class="occasion-item">
+              <strong>💍 Vecmeitu ballītēm</strong>
+              <p>Īpašs galda noformējums, Prosecco sagaidīšana, kopīga makarūnu vai Bento kūkas dekorēšana līgavai un laiks fotosesijai.</p>
+            </div>
+            <div class="occasion-item">
+              <strong>🎂 Dzimšanas dienām &amp; Bērnu svētkiem</strong>
+              <p>Sirsnīga atmosfēra bez steigas, iespēja paņemt līdzi savas uzkodas un katram viesim doties mājās ar saldu dāvanu kastīti.</p>
+            </div>
+            <div class="occasion-item">
+              <strong>🤝 Komandas saliedēšanai</strong>
+              <p>Garšīgs un neformāls korporatīvais vakars kolēģiem Rīgas centrā (izrakstām rēķinus uzņēmumiem).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="private-form-card">
+          <h3>Pieteikt privātu meistarklasi</h3>
+          <p class="form-card-sub">Norādi vēlamo datumu un viesu skaitu — sazināsimies 24 stundu laikā, lai saskaņotu laiku.</p>
+
+          <form id="private-event-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="priv-occasion">Pasākuma veids</label>
+                <select id="priv-occasion" name="occasion" required>
+                  <option value="Vecmeitu ballīte">Vecmeitu ballīte</option>
+                  <option value="Dzimšanas diena">Dzimšanas diena</option>
+                  <option value="Korporatīvais pasākums">Korporatīvais pasākums</option>
+                  <option value="Bērnu ballīte">Bērnu / jauniešu ballīte</option>
+                  <option value="Cits privāts pasākums">Cits privāts pasākums</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="priv-theme">Izvēlētais deserts</label>
+                <select id="priv-theme" name="theme" required>
+                  <option value="Franču makarūni">Franču makarūni</option>
+                  <option value="Bento kūkas">Bento kūkas</option>
+                  <option value="Gourmet virtuļi">Gourmet virtuļi</option>
+                  <option value="Kombinētā programma">Vēlos konsultēties</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="priv-date">Vēlamais datums</label>
+                <input type="date" id="priv-date" name="date" required />
+              </div>
+              <div class="field">
+                <label for="priv-guests">Dalībnieku skaits: <strong id="priv-guests-val">8</strong> pers.</label>
+                <input type="range" id="priv-guests" name="guests" min="6" max="16" value="8" class="range-input" />
+                <span class="field-hint">Orientējoši: <strong id="priv-estimate">400 €</strong> (50 € / pers.)</span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="priv-name">Tavs vārds *</label>
+                <input type="text" id="priv-name" name="name" autocomplete="name" placeholder="Piem., Laura Kalniņa" required />
+              </div>
+              <div class="field">
+                <label for="priv-phone">Tālrunis *</label>
+                <input type="tel" id="priv-phone" name="phone" autocomplete="tel" placeholder="+371 20000000" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="priv-email">E-pasta adrese *</label>
+              <input type="email" id="priv-email" name="email" autocomplete="email" placeholder="laura@epasts.lv" required />
+            </div>
+
+            <div class="field">
+              <label for="priv-notes">Papildu vēlmes (vēlamais laiks, krāsu tēma, jautājumi)</label>
+              <textarea id="priv-notes" name="notes" rows="2" placeholder="Piem., sestdien ap plkst. 15:00, pasteļrozā toņos..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Nosūtīt privātā pasākuma pieprasījumu</button>
+            <div class="form-feedback" id="private-form-feedback" hidden role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Story, Locations & Social Proof -->
+    <section class="section" id="par-mums">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-copy">
+            <span class="section-tag">Par Nordic Macaron</span>
+            <h2>Kur franču konditorejas precizitāte satiek ziemeļniecisku mieru</h2>
+            <p>
+              <strong>Nordic Macaron</strong> radās no mīlestības pret izsmalcinātiem franču makarūniem un vēlmes pierādīt, ka augstās konditorejas šedevrus ikviens var pagatavot savām rokām — bez stresa, skaistā vidē un lieliskā kompānijā.
+            </p>
+            <p>
+              Mūsu nodarbības notiek divās burvīgās Rīgas centra lokācijās: mājīgajā <strong>Avotu ielas 8 studijā</strong> un modernajā <strong>Berga Bazāra <em>Franke</em> virtuvē</strong>. Ik mēnesi mūsu jaunākajiem grafikiem, krāsainajām Bento kūkām un dalībnieku emocijām var sekot līdzi mūsu Instagram un Facebook kontos.
+            </p>
+
+            <div class="locations-box">
+              <div class="loc-card">
+                <span class="loc-badge">Studija</span>
+                <h4>Avotu iela 8, Rīga</h4>
+                <p>Mājīga un gaiša konditorejas studija Rīgas centrā — ideāli piemērota makarūnu, Bento kūku un virtuļu meistarklasēm.</p>
+              </div>
+              <div class="loc-card">
+                <span class="loc-badge">Dizaina virtuve</span>
+                <h4>Berga Bazārs · Franke virtuve</h4>
+                <p> plaša, mūsdienīgi aprīkota virtuve vēsturiskajā Berga Bazāra pasāžā — lieliska atmosfēra vakara meistarklasēm un svētkiem.</p>
+              </div>
+            </div>
+
+            <div class="social-cta-bar">
+              <span>Seko mūsu ikdienai un stāstiem:</span>
+              <div class="social-buttons">
+                <a href="https://www.instagram.com/nordicmacaron/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  Instagram @nordicmacaron
+                </a>
+                <a href="https://www.facebook.com/search/top?q=Nordic%20Macaron" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  Facebook lapa
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews / Testimonials -->
+          <div class="reviews-column">
+            <div class="review-card">
+              <div class="stars" aria-label="5 no 5 zvaigznēm">★★★★★</div>
+              <p>«Bijām ar draudzenēm uz makarūnu meistarklasi Berga Bazārā — tik gaiša un nepiespiesta gaisotne! Beidzot sapratu, kāpēc mājās makarūniem neiznāca "kājiņa". Mājās aiznesu pilnu kastīti ar pistāciju un aveņu makarūniem!»</p>
+              <footer>
+                <strong>Kristīne M.</strong>
+                <span>Franču makarūnu meistarklase</span>
+              </footer>
+            </div>
+
+            <div class="review-card">
+              <div class="stars" aria-label="5 no 5 zvaigznēm">★★★★★</div>
+              <p>« Izmantoju "Lieliska Dāvana" dāvanu karti Bento kūku meistarklasei Avotu ielā. Viss noorganizēts līdz sīkumam — gan Prosecco, gan skaistas kastītes, gan pacietīga pasniedzēja, kas palīdzēja ar uzrakstu.»</p>
+              <footer>
+                <strong>Elīna R.</strong>
+                <span>Bento kūku meistarklase</span>
+              </footer>
+            </div>
+
+            <div class="review-card">
+              <div class="stars" aria-label="5 no 5 zvaigznēm">★★★★★</div>
+              <p>«Svinējām māsas vecmeitu ballīti pie Nordic Macaron! Līgava bija sajūsmā — ne tikai paēdām un iedzērām dzirkstošo vīnu, bet katrai palika skaista un ļoti garšīga makarūnu kaste kā suvenīrs no svētkiem.»</p>
+              <footer>
+                <strong>Zane un meitenes</strong>
+                <span>Privātā vecmeitu ballīte</span>
+              </footer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-alt" id="buj">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="section-tag">Noderīga informācija</span>
+          <h2>Biežāk uzdotie jautājumi</h2>
+        </div>
+
+        <div class="faq-list">
+          <details name="nordic-faq" class="faq-item" open>
+            <summary>Vai man ir nepieciešama iepriekšēja pieredze konditorejā?</summary>
+            <div class="faq-answer">
+              <p>Nē, pilnīgi nekāda iepriekšēja pieredze nav nepieciešama! Meistarklases ir veidotas tā, lai viss izdotos arī tiem, kuri makarūnus vai Bento kūku gatavo pirmo reizi mūžā. Mūsu šefkonditors parāda un palīdz katrā posmā.</p>
+            </div>
+          </details>
+
+          <details name="nordic-faq" class="faq-item">
+            <summary>Kā pieteikties, ja man ir Lieliska Dāvana vai Dāvanu Serviss dāvanu karte?</summary>
+            <div class="faq-answer">
+              <p>Izvēlies vēlamo datumu mūsu <a href="#kalendars">meistarklašu kalendārā</a>, spied <strong>"Pieteikties"</strong> un apmaksas veidā atzīmē savu dāvanu kartes pakalpojumu sniedzēju (<em>Lieliska Dāvana</em>, <em>Dāvanu Serviss</em> vai <em>Nordic Macaron</em>), ievadot kartes kodu. Uz nodarbību neaizmirsti paņemt līdzi dāvanu karti (drukātā vai elektroniskā veidā).</p>
+            </div>
+          </details>
+
+          <details name="nordic-faq" class="faq-item">
+            <summary>Kas viss ir iekļauts meistarklases cenā (50 €)?</summary>
+            <div class="faq-answer">
+              <p>Cenā ir iekļautas visas augstvērtīgās izejvielas (mandeļu milti, beļģu šokolāde, dabīgie ogu biezeņi), priekšauts un inventārs uz vietas, gatavo desertu degustācija, tēja, kafija, glāze dzirkstošā vīna (Prosecco), detalizēta recepte un skaista dāvanu kastīte paša gatavoto gardumu aiznešanai mājās (makarūnu meistarklasē tie ir ~20 makarūni).</p>
+            </div>
+          </details>
+
+          <details name="nordic-faq" class="faq-item">
+            <summary>Vai uz meistarklasēm var nākt arī bērni un jaunieši?</summary>
+            <div class="faq-answer">
+              <p>Jā! Jaunieši no 12 gadu vecuma droši var piedalīties patstāvīgi, savukārt jaunākus bērnus gaidām virtuļu un īpašajās ģimeņu meistarklasēs vai kopā ar kādu no vecākiem.</p>
+            </div>
+          </details>
+
+          <details name="nordic-faq" class="faq-item">
+            <summary>Kas notiek, ja netieku uz rezervēto nodarbību?</summary>
+            <div class="faq-answer">
+              <p>Ja paziņosi mums vismaz 48 stundas pirms meistarklases sākuma, mēs bez maksas pārcelsim Tavu rezervāciju uz citu Tev ērtu datumu kalendārā.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="kontakti">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">NORDIC MACARON</div>
+        <p>Franču makarūnu, Bento kūku un desertu meistarklases Rīgas centrā. Radām saldus svētkus un iedvesmojošu pieredzi.</p>
+        <p class="company-legal">SIA "Nordic Macaron" · Reģ. Nr. 50203603441<br />Juridiskā adrese: Avotu iela 8 – 1, Rīga, LV-1011</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Norises vietas Rīgā</h4>
+        <ul>
+          <li><strong>Studija:</strong> Avotu iela 8, Rīga</li>
+          <li><strong>Dizaina virtuve:</strong> Berga Bazārs (Franke virtuve), Elizabetes iela 85A / Marijas iela 13</li>
+          <li>Tikai pēc iepriekšēja pieraksta kalendārā</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Sadaļas</h4>
+        <ul>
+          <li><a href="#meistarklases">Meistarklašu piedāvājums</a></li>
+          <li><a href="#kalendars">Grafiks un pieteikšanās</a></li>
+          <li><a href="#privatie-pasakumi">Vecmeitu un privātās ballītes</a></li>
+          <li><a href="#buj">Dāvanu kartes un BUJ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Saziņa &amp; Sociālie tīkli</h4>
+        <ul>
+          <li>
+            <a href="https://www.instagram.com/nordicmacaron/" data-cms-ig target="_blank" rel="noopener noreferrer">
+              Instagram: @nordicmacaron
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/search/top?q=Nordic%20Macaron" data-cms-fb target="_blank" rel="noopener noreferrer">
+              Facebook: Nordic Macaron
+            </a>
+          </li>
+          <li>E-pasts uzziņām: <a href="mailto:info@nordicmacaron.lv" id="cms-bind-email">info@nordicmacaron.lv</a></li>
+          <li>Dāvanu kartes: <em>Lieliska Dāvana</em> &amp; <em>Dāvanu Serviss</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="current-year">2026</span> SIA "Nordic Macaron". Visas tiesības aizsargātas.</span>
+      <span>nordicmacaron.lv · <a href="admin.html" style="text-decoration:underline;opacity:0.85">🔒 Īpašnieka ieeja (Admin)</a></span>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog: Masterclass Registration -->
+  <dialog class="modal-dialog" id="booking-dialog" aria-labelledby="booking-dialog-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="modal-class-badge">Meistarklase</span>
+          <h3 id="booking-dialog-title">Pieteikšanās meistarklasei</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-booking-dialog" aria-label="Aizvērt logu">✕</button>
+      </div>
+
+      <!-- Step 1: Booking Form -->
+      <div id="booking-form-view">
+        <div class="selected-session-summary" id="selected-session-summary">
+          <!-- Populated dynamically -->
+        </div>
+
+        <form id="booking-form" novalidate>
+          <input type="hidden" id="book-session-id" name="sessionId" />
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="book-name">Vārds, uzvārds *</label>
+              <input type="text" id="book-name" name="name" autocomplete="name" placeholder="Anna Bērziņa" required />
+            </div>
+            <div class="field">
+              <label for="book-phone">Tālruņa numurs *</label>
+              <input type="tel" id="book-phone" name="phone" autocomplete="tel" placeholder="+371 29123456" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="book-email">E-pasta adrese (apstiprinājuma saņemšanai) *</label>
+            <input type="email" id="book-email" name="email" autocomplete="email" placeholder="anna@epasts.lv" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="book-seats">Dalībnieku skaits</label>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="seats-minus" aria-label="Samazināt skaitu">−</button>
+                <input type="number" id="book-seats" name="seats" value="1" min="1" max="10" readonly />
+                <button type="button" class="stepper-btn" id="seats-plus" aria-label="Palielināt skaitu">+</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="book-payment">Apmaksas veids / Dāvanu karte</label>
+              <select id="book-payment" name="payment">
+                <option value="invoice">Rēķins e-pastā (50 € / pers.)</option>
+                <option value="lieliska_davana">Lieliska Dāvana karte</option>
+                <option value="davanu_serviss">Dāvanu Serviss karte</option>
+                <option value="nordic_gift">Nordic Macaron dāvanu karte</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field voucher-box" id="voucher-field" hidden>
+            <label for="book-voucher">Dāvanu kartes kods / svītrkods *</label>
+            <input type="text" id="book-voucher" name="voucher" placeholder="Ievadi dāvanu kartes numuru (piem., LD-948271)" />
+            <span class="field-hint">Ja piesaki vairākas personas ar vairākām kartēm, norādi kodus caur komatu.</span>
+          </div>
+
+          <div class="field">
+            <label for="book-comment">Komentārs vai īpašas vēlmes (neobligāti)</label>
+            <input type="text" id="book-comment" name="comment" placeholder="Piem., vēlamies sēdēt blakus ar Māru, pārtikas alerģijas u.c." />
+          </div>
+
+          <label class="checkbox-field">
+            <input type="checkbox" id="book-consent" required checked />
+            <span>Piekrītu, ka mani kontaktinformācijas dati tiek izmantoti meistarklases rezervācijas nodrošināšanai un saziņai.</span>
+          </label>
+
+          <div class="booking-total-bar">
+            <div>
+              <span class="total-label" id="total-label-desc">Kopā apmaksai (1 pers.)</span>
+              <strong class="total-amount" id="book-total-price">50,00 €</strong>
+            </div>
+            <button type="submit" class="btn btn-primary">Apstiprināt pieteikumu</button>
+          </div>
+          <p class="form-error" id="booking-form-error" hidden role="alert"></p>
+        </form>
+      </div>
+
+      <!-- Step 2: Success Confirmation -->
+      <div id="booking-success-view" hidden>
+        <div class="success-box">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <h4>Pieteikums veiksmīgi reģistrēts!</h4>
+          <p id="success-message-text">Tava vieta meistarklasē ir rezervēta.</p>
+          <div class="reservation-ticket" id="reservation-ticket">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="success-actions">
+            <button type="button" class="btn btn-outline" id="download-ics-btn">
+              📅 Pievienot manam kalendāram (.ics)
+            </button>
+            <button type="button" class="btn btn-primary" id="done-booking-btn">Aizvērt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: My Bookings Drawer/Modal -->
+  <dialog class="modal-dialog" id="my-bookings-dialog" aria-labelledby="my-bookings-title">
+    <div class="modal-surface">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Tavas rezervācijas</span>
+          <h3 id="my-bookings-title">Mani pieteikumi meistarklasēm</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-my-bookings" aria-label="Aizvērt">✕</button>
+      </div>
+      <div id="my-bookings-list" class="my-bookings-list">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
