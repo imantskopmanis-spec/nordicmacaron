@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="giftBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF4EE"/>
+      <stop offset="100%" stop-color="#EADCCF"/>
+    </linearGradient>
+    <radialGradient id="donutDough" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="40%" stop-color="#E7B37A"/>
+      <stop offset="100%" stop-color="#C88E52"/>
+    </radialGradient>
+    <filter id="gShadow" x="-18%" y="-18%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#2E2018" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="480" fill="url(#giftBg)"/>
+
+  <!-- Luxury Gift Box of Macarons (Left) -->
+  <g transform="translate(52, 82)" filter="url(#gShadow)">
+    <rect width="270" height="315" rx="18" fill="#FFFDFB" stroke="#DFD0C0" stroke-width="3"/>
+    <rect x="16" y="16" width="238" height="283" rx="12" fill="#F6EEE6"/>
+
+    <!-- Two Columns of Assorted Macarons Seen From Side -->
+    <!-- Column 1 -->
+    <g transform="translate(42, 36)">
+      <rect x="0" y="0" width="84" height="34" rx="14" fill="#DE95A0"/>
+      <rect x="3" y="14" width="78" height="6" rx="3" fill="#FFF6F7"/>
+
+      <rect x="0" y="48" width="84" height="34" rx="14" fill="#A4BEA3"/>
+      <rect x="3" y="62" width="78" height="6" rx="3" fill="#F2F7EE"/>
+
+      <rect x="0" y="96" width="84" height="34" rx="14" fill="#E3BC8B"/>
+      <rect x="3" y="110" width="78" height="6" rx="3" fill="#6F442C"/>
+
+      <rect x="0" y="144" width="84" height="34" rx="14" fill="#B66876"/>
+      <rect x="3" y="158" width="78" height="6" rx="3" fill="#FCE8EC"/>
+
+      <rect x="0" y="192" width="84" height="34" rx="14" fill="#EFE2D0"/>
+      <rect x="3" y="206" width="78" height="6" rx="3" fill="#D29866"/>
+    </g>
+
+    <!-- Divider -->
+    <line x1="135" y1="24" x2="135" y2="290" stroke="#E0D1C1" stroke-width="2"/>
+
+    <!-- Column 2 -->
+    <g transform="translate(146, 36)">
+      <rect x="0" y="0" width="84" height="34" rx="14" fill="#A4BEA3"/>
+      <rect x="3" y="14" width="78" height="6" rx="3" fill="#F2F7EE"/>
+
+      <rect x="0" y="48" width="84" height="34" rx="14" fill="#EFE2D0"/>
+      <rect x="3" y="62" width="78" height="6" rx="3" fill="#D29866"/>
+
+      <rect x="0" y="96" width="84" height="34" rx="14" fill="#DE95A0"/>
+      <rect x="3" y="110" width="78" height="6" rx="3" fill="#FFF6F7"/>
+
+      <rect x="0" y="144" width="84" height="34" rx="14" fill="#E3BC8B"/>
+      <rect x="3" y="158" width="78" height="6" rx="3" fill="#6F442C"/>
+
+      <rect x="0" y="192" width="84" height="34" rx="14" fill="#B66876"/>
+      <rect x="3" y="206" width="78" height="6" rx="3" fill="#FCE8EC"/>
+    </g>
+
+    <!-- Satin Ribbon Corner -->
+    <path d="M0 265 L270 265" stroke="#B66876" stroke-width="14" opacity="0.9"/>
+  </g>
+
+  <!-- Ceramic Plate with Gourmet Glazed Donuts (Right) -->
+  <g transform="translate(465, 255)" filter="url(#gShadow)">
+    <circle cx="0" cy="0" r="138" fill="#FFFDFB" stroke="#E5D7C8" stroke-width="3"/>
+    <circle cx="0" cy="0" r="112" fill="none" stroke="#EFE4D8" stroke-width="1.5"/>
+
+    <!-- Donut 1: Raspberry Rose Glaze (Top Left) -->
+    <g transform="translate(-32, -38)">
+      <circle cx="0" cy="0" r="56" fill="url(#donutDough)"/>
+      <circle cx="0" cy="0" r="50" fill="#D97E8E"/>
+      <circle cx="0" cy="0" r="18" fill="#FFFDFB"/>
+      <!-- Freeze-dried raspberry & pistachio sprinkles -->
+      <circle cx="-24" cy="-20" r="3.5" fill="#9E2A3F"/>
+      <circle cx="20" cy="-26" r="3" fill="#9E2A3F"/>
+      <circle cx="28" cy="14" r="3.5" fill="#9E2A3F"/>
+      <circle cx="-22" cy="24" r="3" fill="#9E2A3F"/>
+      <rect x="-12" y="-34" width="8" height="3.5" rx="1.5" transform="rotate(25 -12 -34)" fill="#FFF"/>
+      <rect x="24" y="-6" width="8" height="3.5" rx="1.5" transform="rotate(-18 24 -6)" fill="#FFF"/>
+    </g>
+
+    <!-- Donut 2: Belgian Chocolate & Pistachio Glaze (Bottom Right) -->
+    <g transform="translate(34, 40)">
+      <circle cx="0" cy="0" r="56" fill="url(#donutDough)"/>
+      <circle cx="0" cy="0" r="50" fill="#5D3B2C"/>
+      <circle cx="0" cy="0" r="18" fill="#FFFDFB"/>
+      <!-- Pistachio crumbs & white drizzle -->
+      <path d="M-36 -18 Q0 -34 36 -14" fill="none" stroke="#F4EAE0" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-34 14 Q0 0 36 18" fill="none" stroke="#F4EAE0" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="-18" cy="-26" r="3.5" fill="#97B884"/>
+      <circle cx="18" cy="-24" r="3" fill="#97B884"/>
+      <circle cx="24" cy="22" r="3.5" fill="#97B884"/>
+      <circle cx="-22" cy="24" r="3.2" fill="#97B884"/>
+    </g>
+  </g>
+</svg>
