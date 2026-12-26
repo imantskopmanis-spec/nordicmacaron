@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vadības panelis — Nordic Macaron</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- AUTH GUARD / LOGIN VIEW -->
+  <main class="login-screen" id="login-view">
+    <div class="login-card">
+      <div class="login-brand">
+        <svg width="42" height="42" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" stroke="#2A211C" stroke-width="1.4" opacity="0.35"/>
+          <path d="M10 17.5C10 13.9 14.5 11.5 20 11.5C25.5 11.5 30 13.9 30 17.5H10Z" fill="#C9808B"/>
+          <rect x="9.5" y="18.5" width="21" height="3" rx="1.5" fill="#F4EDE4" stroke="#8C4A54" stroke-width="1"/>
+          <path d="M10 22.5H30C30 26.1 25.5 28.5 20 28.5C14.5 28.5 10 26.1 10 22.5Z" fill="#C9808B"/>
+        </svg>
+        <div>
+          <h1>NORDIC MACARON</h1>
+          <span>Aizsargāts īpašnieka panelis (Supabase Auth)</span>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Administratora e-pasts</label>
+          <input type="email" id="login-email" autocomplete="username" placeholder="imants.kopmanis@gmail.com" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Parole</label>
+          <input type="password" id="login-password" autocomplete="current-password" placeholder="Ievadi paroli..." required />
+        </div>
+        <p class="error-msg" id="login-error" hidden role="alert"></p>
+        <p class="info-msg" id="login-info" hidden role="status"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">Ienākt vadības panelī</button>
+      </form>
+
+      <div style="text-align:center;margin-top:0.85rem">
+        <button type="button" class="link-btn" id="forgot-password-btn">Aizmirsu paroli? Nosūtīt atiestatīšanas saiti</button>
+      </div>
+
+      <!-- Access Denied box for authenticated non-admin users -->
+      <div id="access-denied-box" class="demo-hint" style="border-color:var(--danger);background:var(--danger-soft);color:var(--danger)" hidden>
+        <strong>Piekļuve liegta:</strong> Šim lietotāja kontam nav piešķirtas administratora tiesības (<code>app_metadata.role = "admin"</code>).
+        <div style="margin-top:0.65rem">
+          <button type="button" class="btn btn-outline btn-sm" id="denied-signout-btn">Iziet no konta</button>
+        </div>
+      </div>
+
+      <a href="index.html" class="back-site-link">← Atgriezties uz publisko mājaslapu</a>
+    </div>
+  </main>
+
+  <!-- PROTECTED ADMIN APP VIEW -->
+  <div class="admin-shell" id="admin-view" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-title">NORDIC MACARON</span>
+        <span class="brand-badge">Supabase Auth</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Vadības paneļa sadaļas">
+        <button type="button" class="nav-tab is-active" data-tab="overview">
+          <span>📊</span> Kopsavilkums
+        </button>
+        <button type="button" class="nav-tab" data-tab="sessions">
+          <span>📅</span> Kalendārs &amp; Nodarbības
+          <span class="nav-pill" id="nav-count-sessions">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="bookings">
+          <span>🎟</span> Klientu pieteikumi
+          <span class="nav-pill" id="nav-count-bookings">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="inquiries">
+          <span>🥂</span> Privātās ballītes
+          <span class="nav-pill pill-alert" id="nav-count-inquiries">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="cms">
+          <span>✏️</span> Lapas saturs &amp; Cenas
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="btn btn-outline btn-block btn-sm">Skatīt mājaslapu ↗</a>
+        <button type="button" class="btn-logout" id="logout-btn">Iziet no paneļa</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-heading">Kopsavilkums</h2>
+          <p id="page-subheading">Ātrs pārskats par meistarklasēm un pieteikumiem</p>
+        </div>
+        <div class="topbar-right">
+          <span class="toast-status" id="save-toast" hidden>✓ Izmaiņas saglabātas</span>
+          <span class="user-chip" id="logged-user-email">—</span>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel" id="tab-overview">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Ieplānotās meistarklases</span>
+            <strong class="stat-value" id="stat-sessions">0</strong>
+            <span class="stat-note">Aktīvie datumi kalendārā</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Pieteiktie dalībnieki</span>
+            <strong class="stat-value" id="stat-seats">0</strong>
+            <span class="stat-note" id="stat-bookings-sub">0 rezervācijas</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Dāvanu karšu rezervācijas</span>
+            <strong class="stat-value" id="stat-vouchers">0</strong>
+            <span class="stat-note">Lieliska Dāvana / Dāvanu Serviss</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Privāto ballīšu pieprasījumi</span>
+            <strong class="stat-value" id="stat-inquiries">0</strong>
+            <span class="stat-note" id="stat-inquiries-new">0 jauni neapstrādāti</span>
+          </div>
+        </div>
+
+        <div class="quick-actions-card">
+          <h3>Ko vēlies izdarīt?</h3>
+          <div class="quick-btns">
+            <button type="button" class="btn btn-primary" id="quick-add-session">+ Pievienot jaunu meistarklasi kalendārā</button>
+            <button type="button" class="btn btn-outline" id="quick-add-booking">+ Pievienot klientu manuāli (no telefona / IG)</button>
+            <button type="button" class="btn btn-outline" data-goto-tab="cms">✏️ Mainīt cenas, tekstus vai foto</button>
+          </div>
+        </div>
+
+        <div class="two-col-panels">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Tuvākās 5 meistarklases</h3>
+              <button type="button" class="link-btn" data-goto-tab="sessions">Visas →</button>
+            </div>
+            <div id="overview-upcoming-list" class="compact-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Jaunākie klientu pieteikumi</h3>
+              <button type="button" class="link-btn" data-goto-tab="bookings">Visi →</button>
+            </div>
+            <div id="overview-recent-bookings" class="compact-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SESSIONS / CALENDAR MANAGEMENT -->
+      <section class="tab-panel" id="tab-sessions" hidden>
+        <div class="toolbar-card">
+          <div class="toolbar-filters">
+            <select id="filter-session-type" class="input-sm">
+              <option value="all">Visi meistarklašu veidi</option>
+              <option value="macarons">Franču makarūni</option>
+              <option value="bento">Bento kūkas</option>
+              <option value="donuts">Virtuļi &amp; Ģimenēm</option>
+            </select>
+            <select id="filter-session-loc" class="input-sm">
+              <option value="all">Visas vietas</option>
+              <option value="berga">Berga Bazārs (Franke virtuve)</option>
+              <option value="avotu">Studija Avotu ielā 8</option>
+            </select>
+            <input type="month" id="filter-session-month" class="input-sm" aria-label="Filtrēt pēc mēneša" />
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-new-session">+ Pievienot meistarklasi</button>
+        </div>
+
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Datums un laiks</th>
+                <th>Meistarklase</th>
+                <th>Norises vieta</th>
+                <th>Cena</th>
+                <th>Aizpildījums / Brīvas</th>
+                <th>Darbības</th>
+              </tr>
+            </thead>
+            <tbody id="sessions-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: CUSTOMER BOOKINGS -->
+      <section class="tab-panel" id="tab-bookings" hidden>
+        <div class="toolbar-card">
+          <div class="toolbar-filters">
+            <input type="search" id="search-bookings" class="input-sm" placeholder="Meklēt pēc vārda, koda, tel., dāvanu kartes..." />
+            <select id="filter-booking-status" class="input-sm">
+              <option value="all">Visi statusi</option>
+              <option value="confirmed">Apstiprināts</option>
+              <option value="cancelled">Atcelts</option>
+            </select>
+          </div>
+          <div class="toolbar-btns">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-export-csv">📥 Eksportēt CSV (Excel)</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-manual-booking">+ Pievienot dalībnieku</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kods</th>
+                <th>Meistarklase &amp; Datums</th>
+                <th>Klients &amp; Kontakti</th>
+                <th>Vietas</th>
+                <th>Apmaksa / Dāvanu karte</th>
+                <th>Statuss</th>
+                <th>Darbības</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: PRIVATE PARTY INQUIRIES -->
+      <section class="tab-panel" id="tab-inquiries" hidden>
+        <div id="inquiries-container" class="inquiries-grid"></div>
+      </section>
+
+      <!-- TAB 5: CMS CONTENT, PHOTOS, PRICES & AUTH PASSWORD -->
+      <section class="tab-panel" id="tab-cms" hidden>
+        <form id="cms-form" class="cms-stack">
+          <div class="panel-card">
+            <h3>1. Sākumlapas augšdaļa (Hero) un kontakti</h3>
+            <div class="field">
+              <label for="cms-topbar">Augšējās melnās joslas paziņojums</label>
+              <input type="text" id="cms-topbar" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="cms-eyebrow">Mazais virsraksts (lokācija)</label>
+                <input type="text" id="cms-eyebrow" />
+              </div>
+              <div class="field">
+                <label for="cms-email">Publiskais e-pasts saziņai</label>
+                <input type="email" id="cms-email" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cms-hero-title">Galvenais virsraksts (var lietot &lt;em&gt; slīprakstam)</label>
+              <input type="text" id="cms-hero-title" />
+            </div>
+            <div class="field">
+              <label for="cms-hero-lead">Sākumlapas ievadteksts</label>
+              <textarea id="cms-hero-lead" rows="3"></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="cms-hero-image">Galvenais attēls (saite vai augšupielādē failu mākonī)</label>
+                <div class="upload-row">
+                  <input type="text" id="cms-hero-image" />
+                  <label class="btn btn-outline btn-sm upload-btn">
+                    📷 Augšupielādēt
+                    <input type="file" accept="image/*" data-upload-target="cms-hero-image" hidden />
+                  </label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cms-ig">Instagram saite</label>
+                <input type="url" id="cms-ig" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cms-fb">Facebook saite</label>
+              <input type="url" id="cms-fb" />
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>2. Meistarklašu kartītes, cenas un fotogrāfijas</h3>
+            <p class="hint-par">Izmainot cenu vai nosaukumu šeit, tas uzreiz atjaunojas mājaslapā visiem apmeklētājiem.</p>
+
+            <div class="cms-classes-grid">
+              <div class="cms-class-box">
+                <h4>Franču makarūnu kartīte</h4>
+                <div class="field">
+                  <label>Nosaukums</label>
+                  <input type="text" id="ct-macarons-title" />
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label>Standarta cena (€)</label>
+                    <input type="number" id="ct-macarons-price" min="1" />
+                  </div>
+                  <div class="field">
+                    <label>Ilgums</label>
+                    <input type="text" id="ct-macarons-duration" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Birkas teksts (uz foto)</label>
+                  <input type="text" id="ct-macarons-pill" />
+                </div>
+                <div class="field">
+                  <label>Apraksts</label>
+                  <textarea id="ct-macarons-desc" rows="3"></textarea>
+                </div>
+                <div class="field">
+                  <label>Attēls</label>
+                  <div class="upload-row">
+                    <input type="text" id="ct-macarons-image" />
+                    <label class="btn btn-outline btn-sm upload-btn">
+                      📷 Foto
+                      <input type="file" accept="image/*" data-upload-target="ct-macarons-image" hidden />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cms-class-box">
+                <h4>Bento kūku kartīte</h4>
+                <div class="field">
+                  <label>Nosaukums</label>
+                  <input type="text" id="ct-bento-title" />
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label>Standarta cena (€)</label>
+                    <input type="number" id="ct-bento-price" min="1" />
+                  </div>
+                  <div class="field">
+                    <label>Ilgums</label>
+                    <input type="text" id="ct-bento-duration" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Birkas teksts (uz foto)</label>
+                  <input type="text" id="ct-bento-pill" />
+                </div>
+                <div class="field">
+                  <label>Apraksts</label>
+                  <textarea id="ct-bento-desc" rows="3"></textarea>
+                </div>
+                <div class="field">
+                  <label>Attēls</label>
+                  <div class="upload-row">
+                    <input type="text" id="ct-bento-image" />
+                    <label class="btn btn-outline btn-sm upload-btn">
+                      📷 Foto
+                      <input type="file" accept="image/*" data-upload-target="ct-bento-image" hidden />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cms-class-box">
+                <h4>Virtuļu &amp; desertu kartīte</h4>
+                <div class="field">
+                  <label>Nosaukums</label>
+                  <input type="text" id="ct-donuts-title" />
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label>Standarta cena (€)</label>
+                    <input type="number" id="ct-donuts-price" min="1" />
+                  </div>
+                  <div class="field">
+                    <label>Ilgums</label>
+                    <input type="text" id="ct-donuts-duration" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Birkas teksts (uz foto)</label>
+                  <input type="text" id="ct-donuts-pill" />
+                </div>
+                <div class="field">
+                  <label>Apraksts</label>
+                  <textarea id="ct-donuts-desc" rows="3"></textarea>
+                </div>
+                <div class="field">
+                  <label>Attēls</label>
+                  <div class="upload-row">
+                    <input type="text" id="ct-donuts-image" />
+                    <label class="btn btn-outline btn-sm upload-btn">
+                      📷 Foto
+                      <input type="file" accept="image/*" data-upload-target="ct-donuts-image" hidden />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>3. Administratora paroles maiņa (Supabase Auth)</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="cms-admin-email">Pieslēgtais administratora e-pasts</label>
+                <input type="email" id="cms-admin-email" disabled />
+              </div>
+              <div class="field">
+                <label for="cms-admin-pass">Jauna parole (vismaz 8 simboli, ja vēlies mainīt)</label>
+                <input type="password" id="cms-admin-pass" minlength="8" placeholder="Ievadi jaunu paroli..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="sticky-save-bar">
+            <button type="submit" class="btn btn-primary btn-lg">💾 Saglabāt visas izmaiņas mājaslapā</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT MASTERCLASS SESSION -->
+  <dialog class="admin-dialog" id="session-dialog">
+    <form id="session-form" class="dialog-box">
+      <div class="dialog-head">
+        <h3 id="session-dialog-title">Pievienot jaunu meistarklasi</h3>
+        <button type="button" class="close-x" data-close-dialog="session-dialog">✕</button>
+      </div>
+
+      <input type="hidden" id="sess-id" />
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="sess-type">Meistarklases kategorija *</label>
+          <select id="sess-type" required>
+            <option value="macarons">Franču makarūni</option>
+            <option value="bento">Bento kūkas</option>
+            <option value="donuts">Virtuļi &amp; Ģimenēm</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sess-location">Norises vieta *</label>
+          <select id="sess-location" required>
+            <option value="berga">Berga Bazārs (Franke virtuve)</option>
+            <option value="avotu">Studija Avotu ielā 8</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sess-custom-title">Speciāls nosaukums (neobligāti — piem., "Valentīndienas makarūni")</label>
+        <input type="text" id="sess-custom-title" placeholder="Ja tukšs, rādīs standarta nosaukumu" />
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="sess-date">Datums *</label>
+          <input type="date" id="sess-date" required />
+        </div>
+        <div class="field">
+          <label for="sess-start">Sākums *</label>
+          <input type="time" id="sess-start" value="18:00" required />
+        </div>
+        <div class="field">
+          <label for="sess-end">Beigas *</label>
+          <input type="time" id="sess-end" value="21:00" required />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="sess-price">Cena personai (€) *</label>
+          <input type="number" id="sess-price" value="50" min="1" required />
+        </div>
+        <div class="field">
+          <label for="sess-capacity">Kopā vietas grupā *</label>
+          <input type="number" id="sess-capacity" value="10" min="1" max="40" required />
+        </div>
+        <div class="field">
+          <label for="sess-taken">Jau aizņemtas (ārpus lapas)</label>
+          <input type="number" id="sess-taken" value="0" min="0" max="40" required />
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" data-close-dialog="session-dialog">Atcelt</button>
+        <button type="submit" class="btn btn-primary">Saglabāt kalendārā</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: MANUAL BOOKING BY OWNER -->
+  <dialog class="admin-dialog" id="manual-booking-dialog">
+    <form id="manual-booking-form" class="dialog-box">
+      <div class="dialog-head">
+        <h3>Pievienot dalībnieku manuāli</h3>
+        <button type="button" class="close-x" data-close-dialog="manual-booking-dialog">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="mb-session">Izvēlies nodarbību no kalendāra *</label>
+        <select id="mb-session" required></select>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="mb-name">Klienta vārds, uzvārds *</label>
+          <input type="text" id="mb-name" required placeholder="Piem., Māra Liepiņa" />
+        </div>
+        <div class="field">
+          <label for="mb-phone">Tālrunis *</label>
+          <input type="tel" id="mb-phone" required placeholder="+371 2..." />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="mb-email">E-pasts</label>
+          <input type="email" id="mb-email" placeholder="klients@epasts.lv" />
+        </div>
+        <div class="field">
+          <label for="mb-seats">Vietu skaits *</label>
+          <input type="number" id="mb-seats" value="1" min="1" max="20" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="mb-payment">Apmaksas avots</label>
+          <select id="mb-payment">
+            <option value="invoice">Rēķins / Pārskaitījums</option>
+            <option value="lieliska_davana">Lieliska Dāvana karte</option>
+            <option value="davanu_serviss">Dāvanu Serviss karte</option>
+            <option value="nordic_gift">Nordic Macaron dāvanu karte</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mb-voucher">Dāvanu kartes kods / Piezīme</label>
+          <input type="text" id="mb-voucher" placeholder="Kods vai IG vārds" />
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" data-close-dialog="manual-booking-dialog">Atcelt</button>
+        <button type="submit" class="btn btn-primary">Pievienot sarakstam</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
