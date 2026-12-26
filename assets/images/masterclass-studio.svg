@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="tableOak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7EFE6"/>
+      <stop offset="100%" stop-color="#E4D4C3"/>
+    </linearGradient>
+    <linearGradient id="mat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F3EDE6"/>
+    </linearGradient>
+    <linearGradient id="pipingBag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDFB"/>
+      <stop offset="100%" stop-color="#E5D5C8"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2E2018" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="480" fill="url(#tableOak)"/>
+
+  <!-- Silicone Macaron Baking Mat -->
+  <g transform="translate(55, 95)" filter="url(#sh)">
+    <rect width="410" height="310" rx="20" fill="url(#mat)" stroke="#D9C6B3" stroke-width="3"/>
+    <rect x="14" y="14" width="382" height="282" rx="14" fill="none" stroke="#DF95A0" stroke-width="1.5" stroke-dasharray="6 4"/>
+
+    <!-- Row 1: Piped Dusty Rose Shells -->
+    <g transform="translate(78, 78)">
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#E5D6C8" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="28" fill="#DE95A0"/>
+      <ellipse cx="-8" cy="-9" rx="10" ry="5" fill="#FFF" opacity="0.35"/>
+    </g>
+    <g transform="translate(172, 78)">
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#E5D6C8" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="28" fill="#DE95A0"/>
+      <ellipse cx="-8" cy="-9" rx="10" ry="5" fill="#FFF" opacity="0.35"/>
+    </g>
+    <g transform="translate(266, 78)">
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#E5D6C8" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="28" fill="#DE95A0"/>
+      <ellipse cx="-8" cy="-9" rx="10" ry="5" fill="#FFF" opacity="0.35"/>
+    </g>
+
+    <!-- Row 2: Piped Pistachio Shells -->
+    <g transform="translate(78, 165)">
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#E5D6C8" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="28" fill="#A7C1A6"/>
+      <ellipse cx="-8" cy="-9" rx="10" ry="5" fill="#FFF" opacity="0.35"/>
+    </g>
+    <g transform="translate(172, 165)">
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#E5D6C8" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="28" fill="#A7C1A6"/>
+      <ellipse cx="-8" cy="-9" rx="10" ry="5" fill="#FFF" opacity="0.35"/>
+    </g>
+    <!-- Currently being piped shell -->
+    <g transform="translate(266, 165)">
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#D4BFA9" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="0" cy="0" r="22" fill="#DE95A0"/>
+    </g>
+
+    <!-- Row 3: Empty Template Guides -->
+    <circle cx="78" cy="245" r="30" fill="none" stroke="#E0D1C3" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="172" cy="245" r="30" fill="none" stroke="#E0D1C3" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="266" cy="245" r="30" fill="none" stroke="#E0D1C3" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- Bowl of Almond Flour (Top Right) -->
+  <g transform="translate(540, 115)" filter="url(#sh)">
+    <circle cx="0" cy="0" r="56" fill="#FFFFFF" stroke="#E3D5C7" stroke-width="3"/>
+    <circle cx="0" cy="0" r="45" fill="#F5E9D8"/>
+    <circle cx="-10" cy="-6" r="2" fill="#DEC7AA"/>
+    <circle cx="12" cy="8" r="2.5" fill="#DEC7AA"/>
+    <circle cx="5" cy="-14" r="1.8" fill="#DEC7AA"/>
+  </g>
+
+  <!-- Pastry Piping Bag in Action -->
+  <g transform="translate(321, 240) rotate(-32)" filter="url(#sh)">
+    <polygon points="0,24 -14,-16 14,-16" fill="#C2B8B0"/>
+    <path d="M-14,-16 L-56,-175 C-30,-195 30,-195 56,-175 L14,-16 Z" fill="url(#pipingBag)" stroke="#DECFC2" stroke-width="2"/>
+    <path d="M-38,-110 C-15,-120 15,-120 38,-110 L12,-16 L-12,-16 Z" fill="#E39EA8" opacity="0.65"/>
+  </g>
+
+  <!-- Espresso / Coffee Cup Bottom Right -->
+  <g transform="translate(545, 365)" filter="url(#sh)">
+    <circle cx="0" cy="0" r="50" fill="#FAF6F1" stroke="#E0D2C4" stroke-width="2"/>
+    <path d="M32 -8 H48 A8 8 0 0 1 48 8 H32" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+    <circle cx="0" cy="0" r="34" fill="#FFFFFF"/>
+    <circle cx="0" cy="0" r="28" fill="#6F4937"/>
+    <path d="M-8 -4 C-2 -12 8 -10 10 -2 C12 6 0 12 -6 4 Z" fill="#F3E5D5" opacity="0.85"/>
+  </g>
+</svg>
