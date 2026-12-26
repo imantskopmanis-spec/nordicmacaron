@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" width="800" height="580">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF7F2"/>
+      <stop offset="55%" stop-color="#F2E7DC"/>
+      <stop offset="100%" stop-color="#E7D6C7"/>
+    </linearGradient>
+    <radialGradient id="sunlight" cx="0.2" cy="0.18" r="0.7">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDFB"/>
+      <stop offset="100%" stop-color="#EAE0D5"/>
+    </linearGradient>
+    <!-- Rose Macaron -->
+    <linearGradient id="roseShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5A4AE"/>
+      <stop offset="100%" stop-color="#C47480"/>
+    </linearGradient>
+    <!-- Pistachio Macaron -->
+    <linearGradient id="sageShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B9CEB8"/>
+      <stop offset="100%" stop-color="#87A688"/>
+    </linearGradient>
+    <!-- Salted Caramel Macaron -->
+    <linearGradient id="goldShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8C396"/>
+      <stop offset="100%" stop-color="#C79660"/>
+    </linearGradient>
+    <!-- Berry Macaron -->
+    <linearGradient id="berryShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B96A79"/>
+      <stop offset="100%" stop-color="#8A4250"/>
+    </linearGradient>
+    <!-- Vanilla Macaron -->
+    <linearGradient id="vanillaShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF8EE"/>
+      <stop offset="100%" stop-color="#E6D6C1"/>
+    </linearGradient>
+    <!-- Prosecco Liquid -->
+    <linearGradient id="prosecco" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF0D1" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#E8C985" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#3E2A20" flood-opacity="0.14"/>
+    </filter>
+    <filter id="macShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#3E2A20" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Warm Travertine & Linen Backdrop -->
+  <rect width="800" height="580" fill="url(#bg)"/>
+  <rect width="800" height="580" fill="url(#sunlight)"/>
+
+  <!-- Linen Fold Drapery -->
+  <path d="M0 430 Q220 390 440 445 T800 415 L800 580 L0 580 Z" fill="#EFE4D8" opacity="0.75"/>
+  <path d="M0 475 Q270 435 530 485 T800 470 L800 580 L0 580 Z" fill="#FAF5EF" opacity="0.8"/>
+
+  <!-- Soft Window Shadow Stripes -->
+  <polygon points="0,0 240,0 90,580 0,580" fill="#FFFFFF" opacity="0.24"/>
+  <polygon points="330,0 520,0 350,580 180,580" fill="#FFFFFF" opacity="0.18"/>
+
+  <!-- Crystal Prosecco Coupe (Top Right) -->
+  <g transform="translate(595, 95)" filter="url(#softShadow)">
+    <ellipse cx="0" cy="235" rx="54" ry="13" fill="#FFFFFF" opacity="0.7" stroke="#D5C7B8" stroke-width="1.5"/>
+    <rect x="-3" y="118" width="6" height="116" rx="3" fill="#FFFFFF" opacity="0.75"/>
+    <path d="M-74 40 C-74 96 -36 120 0 120 C36 120 74 96 74 40 Z" fill="#FFFFFF" opacity="0.52" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M-67 54 C-64 95 -32 114 0 114 C32 114 64 95 67 54 Z" fill="url(#prosecco)"/>
+    <ellipse cx="0" cy="54" rx="66" ry="11" fill="#FFF8E3" opacity="0.85"/>
+    <ellipse cx="0" cy="40" rx="74" ry="12" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <!-- Effervescent bubbles -->
+    <circle cx="-12" cy="92" r="2.2" fill="#FFF"/>
+    <circle cx="8" cy="82" r="1.8" fill="#FFF"/>
+    <circle cx="-4" cy="70" r="2.4" fill="#FFF"/>
+    <circle cx="16" cy="64" r="1.6" fill="#FFF"/>
+    <circle cx="-22" cy="63" r="1.5" fill="#FFF"/>
+  </g>
+
+  <!-- Ceramic Nordic Platter -->
+  <g filter="url(#softShadow)">
+    <ellipse cx="355" cy="365" rx="265" ry="128" fill="#DFD2C4"/>
+    <ellipse cx="355" cy="356" rx="262" ry="124" fill="url(#plate)" stroke="#FFFFFF" stroke-width="3"/>
+    <ellipse cx="355" cy="358" rx="218" ry="98" fill="none" stroke="#E5D9CC" stroke-width="1.5"/>
+  </g>
+
+  <!-- Macaron 1: Pistachio Sage (Back Left) -->
+  <g transform="translate(235, 295) rotate(-5)" filter="url(#macShadow)">
+    <path d="M-56 -8 C-56 -35 56 -35 56 -8 Z" fill="url(#sageShell)"/>
+    <rect x="-57" y="-9" width="114" height="6" rx="3" fill="#9BB69C"/>
+    <rect x="-54" y="-3" width="108" height="11" rx="5.5" fill="#F4F7EE"/>
+    <rect x="-57" y="7" width="114" height="5" rx="2.5" fill="#9BB69C"/>
+    <path d="M-56 12 L56 12 C56 35 -56 35 -56 12 Z" fill="url(#sageShell)"/>
+    <ellipse cx="-18" cy="-21" rx="20" ry="5" fill="#FFF" opacity="0.28"/>
+  </g>
+
+  <!-- Macaron 2: Vanilla Cream (Back Center-Right) -->
+  <g transform="translate(385, 275) rotate(4)" filter="url(#macShadow)">
+    <path d="M-56 -8 C-56 -35 56 -35 56 -8 Z" fill="url(#vanillaShell)"/>
+    <rect x="-57" y="-9" width="114" height="6" rx="3" fill="#E8D8C3"/>
+    <rect x="-54" y="-3" width="108" height="11" rx="5.5" fill="#D59B6A"/>
+    <rect x="-57" y="7" width="114" height="5" rx="2.5" fill="#E8D8C3"/>
+    <path d="M-56 12 L56 12 C56 35 -56 35 -56 12 Z" fill="url(#vanillaShell)"/>
+    <ellipse cx="-18" cy="-21" rx="22" ry="5" fill="#FFF" opacity="0.5"/>
+  </g>
+
+  <!-- Macaron 3: Deep Nordic Berry (Right) -->
+  <g transform="translate(475, 342) rotate(7)" filter="url(#macShadow)">
+    <path d="M-58 -9 C-58 -37 58 -37 58 -9 Z" fill="url(#berryShell)"/>
+    <rect x="-59" y="-10" width="118" height="6" rx="3" fill="#9E5362"/>
+    <rect x="-55" y="-4" width="110" height="12" rx="6" fill="#F9E3E7"/>
+    <rect x="-59" y="7" width="118" height="5" rx="2.5" fill="#9E5362"/>
+    <path d="M-58 12 L58 12 C58 36 -58 36 -58 12 Z" fill="url(#berryShell)"/>
+    <ellipse cx="-18" cy="-22" rx="22" ry="5" fill="#FFF" opacity="0.22"/>
+  </g>
+
+  <!-- Macaron 4: Salted Caramel Gold (Front Left) -->
+  <g transform="translate(250, 372) rotate(-3)" filter="url(#macShadow)">
+    <path d="M-60 -9 C-60 -38 60 -38 60 -9 Z" fill="url(#goldShell)"/>
+    <rect x="-61" y="-10" width="122" height="6" rx="3" fill="#D5A673"/>
+    <rect x="-57" y="-4" width="114" height="12" rx="6" fill="#6F442C"/>
+    <rect x="-61" y="7" width="122" height="5" rx="2.5" fill="#D5A673"/>
+    <path d="M-60 12 L60 12 C60 37 -60 37 -60 12 Z" fill="url(#goldShell)"/>
+    <ellipse cx="-20" cy="-23" rx="22" ry="5.5" fill="#FFF" opacity="0.3"/>
+  </g>
+
+  <!-- Macaron 5: Signature Dusty Rose (Hero Center Stack) -->
+  <g transform="translate(362, 362)" filter="url(#macShadow)">
+    <path d="M-64 -10 C-64 -42 64 -42 64 -10 Z" fill="url(#roseShell)"/>
+    <!-- Ruffled macaron pied texture -->
+    <rect x="-65" y="-11" width="130" height="7" rx="3.5" fill="#D48893"/>
+    <rect x="-61" y="-4" width="122" height="13" rx="6.5" fill="#FFF6F7"/>
+    <rect x="-65" y="8" width="130" height="6" rx="3" fill="#D48893"/>
+    <path d="M-64 14 L64 14 C64 41 -64 41 -64 14 Z" fill="url(#roseShell)"/>
+    <ellipse cx="-20" cy="-25" rx="24" ry="6" fill="#FFF" opacity="0.34"/>
+    <!-- Delicate Gold Leaf Accent -->
+    <polygon points="16,-27 25,-23 20,-18 13,-22" fill="#E8C067"/>
+  </g>
+
+  <!-- Fresh Raspberries & Pistachio Crumb Accents -->
+  <g filter="url(#macShadow)">
+    <circle cx="175" cy="355" r="14" fill="#A9384B"/>
+    <circle cx="171" cy="351" r="4" fill="#C85266"/>
+    <circle cx="179" cy="352" r="4" fill="#C85266"/>
+    <circle cx="175" cy="359" r="4" fill="#C85266"/>
+
+    <circle cx="430" cy="408" r="13" fill="#A9384B"/>
+    <circle cx="427" cy="404" r="3.8" fill="#C85266"/>
+    <circle cx="434" cy="406" r="3.8" fill="#C85266"/>
+
+    <!-- Pistachio kernels -->
+    <ellipse cx="315" cy="418" rx="8" ry="4.5" transform="rotate(22 315 418)" fill="#89A878"/>
+    <ellipse cx="332" cy="424" rx="6" ry="3.5" transform="rotate(-15 332 424)" fill="#A5C093"/>
+  </g>
+</svg>
